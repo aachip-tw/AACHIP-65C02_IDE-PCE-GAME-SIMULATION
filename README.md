@@ -6,6 +6,8 @@ AACHIP 65C02_IDE PCE GAME SIMULATION
 
 官方網站：[www.aachip.com.tw](https://www.aachip.com.tw/)
 
+最新軟體下載:https://github.com/aachip-tw/AACHIP-65C02_IDE-PCE-GAME-SIMULATION/releases/tag/V1.0
+
 65C02_IDE 是 Windows 上的 C／組合語言整合開發環境，整合 65C02／C6280 程式開發、（PCE）軟體模擬、FPGA 除錯，以及音樂與圖像製作工具。可從編輯原始碼開始，編譯成 `.pce`，再使用軟體模擬器或相容 FPGA 硬體執行。
 
 ## 主要功能
