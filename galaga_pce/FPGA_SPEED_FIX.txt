@@ -1,0 +1,29 @@
+Galaga speed fix 2026-12-07
+
+Root cause: 65C02_IDE assembler encoded CSH as $54 and CSL as $D4.
+HuC6280 RTL and software CPU decode $54 as low speed, $D4 as high speed.
+The ROM requested CSH but actually ran the FPGA CPU in low-speed mode.
+The software emulator RunFrame always budgets 455 CPU cycles/scanline,
+regardless of SpeedMode, so its timing masked the bad ROM startup opcode.
+
+Corrected assembler and rebuilt galaga.c -> galaga.asm -> galaga.pce.
+Verified that the entire 49152-byte ROM differs at ONLY offset $000B:
+$54 -> $D4. No game logic, movement, sound data or difficulty was changed.
+Original: galaga_before_csh_fix.pce
+Fixed: galaga.pce and galaga_fpga_speedfix.pce (identical).
+
+Download the fixed PCE ROM to the FPGA. A new SOF is not required for this
+opcode correction; use the existing audio-fix SOF if already installed.
+The original Release IDE was updated successfully after the user closed it:
+65C02_IDE/bin/Release/net9.0-windows/65C02_IDE.exe
+Build passed: 0 errors, 0 warnings. Reopen this updated IDE before recompiling
+other games. A separate SpeedFix build is also available.
+
+Hardware/gameplay/audio listening confirmation is still required.
+The previously documented VDC timing violation remains a separate issue.
+
+RTL profile passed: 55 video frames, Run at frame 20, fire from frame 35.
+Frames 31..55: 25 game updates in 25 frames; audio updates each frame.
+CPU enables per gameplay frame: 119009..119197.
+Harness uses synthetic VBlank/joypad and immediate VDC data-port completion;
+this result is not a full VDC or physical board performance measurement.

@@ -1,0 +1,43 @@
+{
+  "title": "NEON BREAKER DELUXE",
+  "platform": "PC Engine / HuC6280",
+  "rom": "breakout.pce",
+  "bytes": 49152,
+  "sha256": "529f05f921aebaf9ecb4c86852c4ee558ec850d3a9ac9ca035f834f293f0c2d5",
+  "source": "breakout.c",
+  "bootCSH": "D4",
+  "stages": 6,
+  "features": [
+    "armored and indestructible bricks",
+    "paddle-angle bounce and fixed-point substeps",
+    "8x combo scoring and session high score",
+    "wide / slow / magnet / guard capsules",
+    "normal / expert modes",
+    "pause / resume, stage transitions and victory screen"
+  ],
+  "audio": "original 3-voice melody/bass/arpeggio + percussion; separate pitched and noise effects",
+  "verification": {
+    "softwareGameplayFrames": 796,
+    "softwareAutoplayScore": 70,
+    "actualRomChecks": [
+      "paddle bounce",
+      "guard",
+      "life loss",
+      "pause/resume",
+      "4 capsule catches",
+      "next stage"
+    ],
+    "nativeCChecks": "movement, collisions, durability, scoring, powers/expiry, loss/guard/magnet, 6 layouts, sequencer",
+    "audioSeconds": 15.02,
+    "audioPeak": 3360,
+    "clippedSamples": 0,
+    "hardwareProgrammed": false,
+    "rtlProfile": {
+      "core": "actual huc6280.v",
+      "gameplayFrames": 12,
+      "missedUpdates": 0,
+      "cpuHighSpeed": true,
+      "limits": "synchronous ROM/WRAM, synthetic VBlank/joypad, immediate VDC completion; not full board/video timing validation"
+    }
+  }
+}

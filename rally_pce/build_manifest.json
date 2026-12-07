@@ -1,0 +1,54 @@
+{
+  "title": "NEON FLAG RALLY",
+  "platform": "PC Engine / HuC6280",
+  "rom": "rally.pce",
+  "source": "rally.c",
+  "romBytes": 49152,
+  "romSha256": "284b0aa1f4d1ad1839e8c9ab15e9e293d541690da5da0158bee8a62f3ff0e369",
+  "mazes": 6,
+  "worldPixels": [
+    496,
+    400
+  ],
+  "flagsPerRound": 10,
+  "enemyCars": "3 in rounds 1-2, 4 in rounds 3-6",
+  "music": {
+    "originalThemes": 3,
+    "stepsPerTheme": 128,
+    "barsPerTheme": 16,
+    "approxTempoBpm": 180,
+    "approxThemeSeconds": 21.33,
+    "voices": "lead, bass, arpeggio, percussion plus two independent SFX channels",
+    "previewSeconds": 40.05,
+    "previewPeak": 4970,
+    "clippedSamples": 0
+  },
+  "build": "Standalone C with opt-in scratch optimization; executable below E000, boot E000, constants E100; strict overlap/layout validation passed",
+  "tests": {
+    "native": "all 6 maps connected / flags reachable, 3000 AI updates remain on roads, smoke/fuel/stun, collision/scoring/clear",
+    "optimizer": "24 differential HuC6280 programs match unoptimized results; overlaps rejected",
+    "softwareRom": "2400 simulation frames, 1879 protected navigation frames; first round cleared, second entered; score 2535; pause/resume/smoke/crash/fuel/next-round/victory/automatic radar avoidance all passed",
+    "legacy": "Galaga identical except existing CSH fix; Breakout gameplay checks and IDE audio/debug/MIDI tests passed",
+    "rtl": "Passed on actual HuC6280 RTL from gameplay checkpoint: 12/12 updates; every BYR high-byte commit occurred in FPGA VBlank master ticks <30030. Simplified VDC/VRAM bus; no board programmed.",
+    "hardwareProgrammed": false
+  },
+  "idePath": "65C02_IDE/bin/Release/net9.0-windows/65C02_IDE.exe",
+  "ideAssemblySha256": "3720e410bfa2e30cb92d7b5221daf89d8c07386d6c55f0f867cf0dcc1ce7f84e",
+  "radar": "Screen-fixed with automatic left-side placement to avoid covering the player near the upper-right world boundary",
+  "recommendedRom": "rally_scrollfix.pce",
+  "scrollFix": {
+    "cause": "BYR written during active scanout rebased vertical background counter mid-frame; new camera was displayed with previous SATB snapshot",
+    "baselineActiveWrites": 1873,
+    "baselineActiveScanlineRange": [
+      13,
+      105
+    ],
+    "fixedActiveWrites": 0,
+    "fixedCommitScanline": 242,
+    "visibleSatbCameraWorldChecks": 1132,
+    "positionMismatches": 0,
+    "fix": "Prepare SATB/camera in render; present prior prepared camera immediately after vsync, synchronized with VBlank SATB DMA; reset camera for title/game-over",
+    "hardwareTested": false,
+    "rtl": "Passed on actual HuC6280 RTL from gameplay checkpoint: 12/12 updates; every BYR high-byte commit occurred in FPGA VBlank master ticks <30030. Simplified VDC/VRAM bus; no board programmed."
+  }
+}

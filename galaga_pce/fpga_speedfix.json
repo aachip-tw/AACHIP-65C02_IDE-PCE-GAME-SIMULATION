@@ -1,0 +1,38 @@
+{
+  "cause": "Assembler reversed CSH and CSL opcodes; CSH must be D4 and CSL must be 54.",
+  "oldBootOpcode": "54 (CSL, 1.79MHz)",
+  "newBootOpcode": "D4 (CSH, 7.16MHz)",
+  "changedRomOffsets": [
+    11
+  ],
+  "sourceChanged": false,
+  "romLogicDataChanged": false,
+  "romSha256": "602e45d102920b53e9db484a2860339a0a2461692537612658fb6c1d7b892c49",
+  "originalRom": "galaga_before_csh_fix.pce",
+  "newRom": "galaga_fpga_speedfix.pce",
+  "ideBuild": "65C02_IDE/bin/Release/net9.0-windows/65C02_IDE.exe",
+  "build": "Passed, 0 errors, 0 warnings",
+  "hardwareTested": false,
+  "profileLimitations": "CPU RTL, synchronous ROM/WRAM, synthetic VBlank and joypad, VDC data access acknowledged immediately. Not full video-board simulation.",
+  "priorFrameCpuEnables": 29785,
+  "correctedFrameCpuEnablesApprox": 119000,
+  "ideAssemblySha256": "f10ffb9203b9de414ed8ed56922129454a92096cf7cb53cad42986c4d6b59ff5",
+  "releaseUpdatedAfterUserClosedIde": true,
+  "rtlProfile": {
+    "totalFrames": 55,
+    "runPressedAtFrame": 20,
+    "fireHeldFromFrame": 35,
+    "gameplayFramesMeasured": 25,
+    "gameplayUpdates": 25,
+    "missedUpdatesInMeasuredWindow": 0,
+    "frameRange": [
+      31,
+      55
+    ],
+    "cpuEnablesPerGameplayFrame": [
+      119009,
+      119197
+    ],
+    "limitations": "CPU RTL, synchronous ROM/WRAM, synthetic VBlank and joypad, VDC data access acknowledged immediately. Not full video-board simulation."
+  }
+}
