@@ -123,3 +123,10 @@ C:\AACHIP\license\license.ini
 公開原始碼前，應將原生核心中的私人授權常數移至私人建置流程；請勿提交實際金鑰、`license.ini`、混淆對照表或私人偵錯產物。
 
 Copyright © AACHIP TECHNOLOGY CO LTD TAIWAN 合合科技有限公司 台灣
+
+
+商標聲明與免責條款：
+Z80® 與 Zilog® 為 Zilog, Inc.（Littelfuse, Inc. 旗下公司）之註冊商標。
+65C02™ 與 W65C02S® 為 The Western Design Center, Inc. (WDC) 之商標或註冊商標。
+
+本整合開發環境（IDE）及相關工具為獨立開發之產品，與 Zilog, Inc.、Littelfuse, Inc. 或 The Western Design Center, Inc. 均無隸屬、授權或贊助關係。文中所提及之其他產品名稱與商標均分屬其各自所有者，僅用於說明硬體架構相容性之用途。
